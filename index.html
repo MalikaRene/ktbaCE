@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klassic Transformations Barber Academy — Continuing Education for Barber & Cosmetology Instructors</title>
+  <meta name="description" content="Klassic Transformations Barber Academy delivers board-approved continuing education for licensed barber and cosmetology instructors in Missouri. Create. Inspire. Evolve." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Tokens ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --crimson:    #8B1A1A;
+      --crimson-dk: #6B1212;
+      --crimson-lt: #A82222;
+      --crimson-glow: rgba(139, 26, 26, 0.18);
+      --navy:       #1A2B5F;
+      --navy-dk:    #111E47;
+      --navy-lt:    #233278;
+      --navy-pale:  #1E3068;
+      --white:      #FFFFFF;
+      --off-white:  #F7F5F0;
+      --cream:      #EDE9E0;
+      --text-dark:  #1A1A1A;
+      --text-body:  #3D3D3D;
+      --text-muted: #6B7280;
+      --border-lt:  rgba(26, 43, 95, 0.12);
+      --border-wt:  rgba(255, 255, 255, 0.15);
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'Inter', system-ui, sans-serif;
+
+      --max-w: 1120px;
+      --gutter: clamp(1.25rem, 5vw, 2.5rem);
+      --section-py: clamp(4rem, 10vw, 7rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--off-white);
+      color: var(--text-body);
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ─── Utility ──────────────────────────────────────────────────── */
+    .text-crimson { color: var(--crimson); }
+    .text-navy    { color: var(--navy); }
+    .text-center  { text-align: center; }
+
+    /* Classic rule ornament */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.1rem;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: '';
+      flex: 0 0 2rem;
+      height: 1px;
+      background: currentColor;
+      opacity: .35;
+    }
+    .ornament-rule span {
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .section-sub {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-top: .85rem;
+      max-width: 54ch;
+    }
+
+    /* Classic horizontal rule with center diamond */
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin: 1.5rem 0;
+    }
+    .rule::before,
+    .rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+    }
+    .rule-diamond {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* Dark section variants */
+    .rule-dark .rule::before,
+    .rule-dark .rule::after { background: rgba(255,255,255,.2); }
+    .rule-dark .rule-diamond { background: var(--crimson-lt); }
+    .rule-light .rule::before,
+    .rule-light .rule::after { background: rgba(26,43,95,.18); }
+    .rule-light .rule-diamond { background: var(--crimson); }
+
+    /* ─── Nav ──────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .95rem var(--gutter);
+      background: rgba(17, 30, 71, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(139, 26, 26, 0.35);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      gap: .1rem;
+    }
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: clamp(.8rem, 1.8vw, 1.05rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: .01em;
+      line-height: 1.15;
+    }
+    .nav-tagline-sm {
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--crimson-lt);
+      opacity: .9;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--crimson);
+      border: 1px solid var(--crimson-lt);
+      padding: .55rem 1.3rem;
+      border-radius: 3px;
+      transition: background .2s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--crimson-lt); transform: translateY(-1px); }
+
+    /* ─── Hero ─────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: 4.5rem;
+      overflow: hidden;
+      background: var(--navy-dk);
+    }
+
+    /* Subtle herringbone texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 18px,
+          rgba(255,255,255,.018) 18px,
+          rgba(255,255,255,.018) 19px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 18px,
+          rgba(255,255,255,.018) 18px,
+          rgba(255,255,255,.018) 19px
+        );
+      pointer-events: none;
+    }
+
+    /* Crimson left-edge accent bar */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--crimson-lt), var(--crimson-dk));
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+      align-items: center;
+      padding-block: var(--section-py);
+    }
+    @media (min-width: 920px) {
+      .hero-inner { grid-template-columns: 55fr 45fr; gap: 5rem; }
+    }
+
+    .hero-eyebrow {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-school-name {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      letter-spacing: -.01em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-tagline-main {
+      font-family: var(--ff-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--crimson-lt);
+      letter-spacing: .01em;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tagline-main .dot { color: rgba(255,255,255,.35); font-style: normal; }
+
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-rule::before,
+    .hero-rule::after {
+      content: '';
+      height: 1px;
+      background: rgba(255,255,255,.18);
+    }
+    .hero-rule::before { width: 3rem; }
+    .hero-rule::after  { flex: 1; }
+    .hero-rule-diamond {
+      width: 6px; height: 6px;
+      transform: rotate(45deg);
+      background: var(--crimson-lt);
+      flex-shrink: 0;
+    }
+
+    .hero-description {
+      font-size: clamp(.95rem, 1.8vw, 1.05rem);
+      color: rgba(255,255,255,.65);
+      max-width: 50ch;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--crimson);
+      border: 2px solid var(--crimson-lt);
+      padding: .85rem 2rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(139,26,26,.35);
+    }
+    .btn-primary:hover {
+      background: var(--crimson-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(139,26,26,.45);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.28);
+      padding: .82rem 1.75rem;
+      border-radius: 3px;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,.6); color: var(--white); }
+
+    /* ── Hero Certificate Visual ── */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .certificate {
+      width: 100%;
+      max-width: 360px;
+      background: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06);
+      position: relative;
+    }
+
+    .cert-header {
+      background: var(--navy);
+      padding: 1.25rem 1.5rem 1rem;
+      border-bottom: 4px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cert-header-left .cert-school {
+      font-family: var(--ff-display);
+      font-size: .88rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .cert-header-left .cert-city {
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-top: .2rem;
+    }
+    .cert-seal-sm {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(139,26,26,.2);
+      border: 1.5px solid rgba(139,26,26,.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: .7rem;
+      font-weight: 900;
+      color: #f0a0a0;
+    }
+
+    .cert-body {
+      padding: 1.5rem;
+    }
+    .cert-label {
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: .2rem;
+    }
+    .cert-title-text {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+    .cert-holder {
+      border-top: 1px solid var(--cream);
+      border-bottom: 1px solid var(--cream);
+      padding: .85rem 0;
+      margin-bottom: 1.25rem;
+    }
+    .cert-name {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      font-style: italic;
+    }
+    .cert-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+    .cert-meta-item .cert-label { margin-bottom: .15rem; }
+    .cert-meta-item span {
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .cert-meta-item .hours { color: var(--crimson); font-size: 1rem; }
+    .cert-footer-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy) 50%, var(--crimson) 50%);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      background: rgba(17, 30, 71, 0.85);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 4px;
+      padding: .6rem 1rem;
+      width: 100%;
+      max-width: 360px;
+    }
+    .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 6px #22c55e;
+      flex-shrink: 0;
+    }
+    .live-badge span { font-size: .78rem; color: rgba(255,255,255,.6); }
+    .live-badge strong { color: var(--white); }
+
+    /* ─── About ─────────────────────────────────────────────────────── */
+    .about {
+      background: var(--white);
+      padding-block: var(--section-py);
+      border-top: 4px solid var(--navy);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .about-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    }
+
+    .about .eyebrow { color: var(--crimson); }
+    .about .section-title { color: var(--navy); }
+    .about .section-sub { color: var(--text-body); }
+
+    .platform-features {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .pf-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--cream);
+    }
+    .pf-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .pf-num {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: .9rem;
+      font-weight: 900;
+      margin-top: .1rem;
+    }
+    .pf-item h4 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: .3rem;
+    }
+    .pf-item p {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .about-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: var(--off-white);
+      border: 1px solid var(--cream);
+      border-left: 4px solid var(--navy);
+      border-radius: 4px;
+      padding: 1.5rem 1.75rem;
+      transition: border-left-color .3s;
+    }
+    .stat-card:hover { border-left-color: var(--crimson); }
+    .stat-card:nth-child(even) { border-left-color: var(--crimson); }
+    .stat-card:nth-child(even):hover { border-left-color: var(--navy); }
+
+    .stat-card .num {
+      font-family: var(--ff-display);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-card .num.crimson { color: var(--crimson); }
+    .stat-card p {
+      margin-top: .4rem;
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* ─── Benefits ─────────────────────────────────────────────────── */
+    .benefits {
+      background: var(--navy-dk);
+      padding-block: var(--section-py);
+      position: relative;
+      overflow: hidden;
+    }
+    /* subtle herringbone on dark sections */
+    .benefits::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(255,255,255,.013) 18px, rgba(255,255,255,.013) 19px),
+        repeating-linear-gradient(-45deg, transparent, transparent 18px, rgba(255,255,255,.013) 18px, rgba(255,255,255,.013) 19px);
+      pointer-events: none;
+    }
+
+    .benefits .eyebrow { color: rgba(255,255,255,.45); }
+    .benefits .section-title { color: var(--white); }
+
+    .benefits-header {
+      max-width: 54ch;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem;
+      position: relative;
+    }
+
+    .benefit-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.09);
+      border-top: 3px solid transparent;
+      border-radius: 4px;
+      padding: 2rem 1.75rem;
+      transition: border-top-color .3s, background .3s, transform .25s;
+    }
+    .benefit-card:hover {
+      border-top-color: var(--crimson-lt);
+      background: rgba(255,255,255,.07);
+      transform: translateY(-3px);
+    }
+
+    .benefit-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(139,26,26,.18);
+      border: 1px solid rgba(139,26,26,.35);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .benefit-icon svg { width: 20px; height: 20px; color: #d46060; }
+
+    .benefit-card h3 {
+      font-family: var(--ff-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .6rem;
+      line-height: 1.3;
+    }
+    .benefit-card p {
+      font-size: .87rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.7;
+    }
+
+    /* ─── Accreditation ─────────────────────────────────────────────── */
+    .accreditation {
+      background: var(--off-white);
+      padding-block: var(--section-py);
+      border-top: 1px solid var(--cream);
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .accred-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .accred-inner { grid-template-columns: 1fr 1fr; gap: 6rem; }
+    }
+
+    .accreditation .eyebrow { color: var(--crimson); }
+    .accreditation .section-title { color: var(--navy); }
+    .accreditation .section-sub { color: var(--text-body); }
+
+    .trust-list {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-top: 2rem;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      font-size: .9rem;
+      color: var(--text-body);
+      padding: .65rem .85rem;
+      background: var(--white);
+      border: 1px solid var(--cream);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 3px 3px 0;
+    }
+    .trust-item svg { width: 15px; height: 15px; color: var(--crimson); flex-shrink: 0; }
+
+    /* Accreditation right side */
+    .accred-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .seal-block {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background: var(--navy);
+      border-radius: 6px;
+      padding: 1.75rem;
+    }
+
+    .seal-circle {
+      flex-shrink: 0;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(139,26,26,.2);
+      border: 2px solid rgba(139,26,26,.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .15rem;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.04);
+    }
+    .seal-circle .seal-abbr {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .seal-circle .seal-text {
+      font-size: .45rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .seal-text-block .seal-name {
+      font-family: var(--ff-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: .3rem;
+    }
+    .seal-text-block p {
+      font-size: .82rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+    }
+
+    .accred-quote {
+      background: var(--white);
+      border: 1px solid var(--cream);
+      border-left: 4px solid var(--crimson);
+      border-radius: 0 4px 4px 0;
+      padding: 1.5rem 1.75rem;
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.7;
+    }
+    .accred-quote cite {
+      display: block;
+      margin-top: .75rem;
+      font-style: normal;
+      font-family: var(--ff-body);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+
+    /* ─── Signup ────────────────────────────────────────────────────── */
+    .signup {
+      background: var(--navy);
+      padding-block: var(--section-py);
+      position: relative;
+      overflow: hidden;
+    }
+    .signup::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(255,255,255,.012) 18px, rgba(255,255,255,.012) 19px),
+        repeating-linear-gradient(-45deg, transparent, transparent 18px, rgba(255,255,255,.012) 18px, rgba(255,255,255,.012) 19px);
+      pointer-events: none;
+    }
+    .signup::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--crimson);
+    }
+
+    .signup-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .signup-inner { grid-template-columns: 1.2fr 1fr; gap: 5rem; }
+    }
+
+    .signup .eyebrow { color: rgba(255,255,255,.45); }
+    .signup .section-title { color: var(--white); font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+
+    .signup-sub {
+      margin-top: .85rem;
+      font-size: 1rem;
+      color: rgba(255,255,255,.6);
+      max-width: 46ch;
+      line-height: 1.75;
+    }
+
+    .signup-form-box {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+    .signup-form-box .form-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      display: block;
+      margin-bottom: .6rem;
+    }
+
+    .form-input {
+      display: block;
+      width: 100%;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 3px;
+      padding: .85rem 1.2rem;
+      font-size: .95rem;
+      font-family: var(--ff-body);
+      color: var(--white);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      margin-bottom: .85rem;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,.3); }
+    .form-input:focus {
+      border-color: var(--crimson-lt);
+      box-shadow: 0 0 0 3px rgba(139,26,26,.18);
+    }
+
+    .form-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      width: 100%;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--crimson);
+      border: 2px solid var(--crimson-lt);
+      border-radius: 3px;
+      padding: .9rem 1.5rem;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      font-family: var(--ff-body);
+    }
+    .form-submit:hover { background: var(--crimson-lt); transform: translateY(-1px); }
+
+    .form-note {
+      margin-top: .85rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.35);
+      text-align: center;
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 1.25rem;
+      background: rgba(34,197,94,.1);
+      border: 1px solid rgba(34,197,94,.3);
+      border-radius: 4px;
+      color: #86efac;
+      font-weight: 600;
+      font-size: .92rem;
+      line-height: 1.6;
+    }
+
+    /* ─── Footer ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--navy-dk);
+      border-top: 4px solid var(--crimson);
+      padding: 2.75rem var(--gutter);
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .footer-brand .footer-logo {
+      font-family: var(--ff-display);
+      font-size: clamp(.88rem, 1.6vw, 1rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .footer-brand .footer-tagline {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--crimson-lt);
+      margin-top: .3rem;
+    }
+
+    .footer-copy {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .footer-right {
+      font-size: .75rem;
+      color: rgba(255,255,255,.3);
+      text-align: right;
+      max-width: 200px;
+      line-height: 1.6;
+    }
+
+    /* ─── Animations ────────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+    .fade-up:nth-child(2) { transition-delay: .08s; }
+    .fade-up:nth-child(3) { transition-delay: .16s; }
+    .fade-up:nth-child(4) { transition-delay: .24s; }
+    .fade-up:nth-child(5) { transition-delay: .32s; }
+    .fade-up:nth-child(6) { transition-delay: .40s; }
+
+    /* ─── Scrollbar ─────────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--navy-dk); }
+    ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-brand">
+      <a href="#" class="nav-logo">Klassic Transformations Barber Academy</a>
+      <span class="nav-tagline-sm">Create. Inspire. Evolve.</span>
+    </div>
+    <a href="#signup" class="nav-cta">Get Early Access</a>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-inner">
+
+        <div class="hero-content">
+          <div class="hero-eyebrow">Missouri Board-Approved Continuing Education</div>
+          <h1 class="hero-school-name">Klassic Transformations<br/>Barber Academy</h1>
+
+          <div class="hero-rule">
+            <div class="hero-rule-diamond"></div>
+          </div>
+
+          <p class="hero-tagline-main">
+            Create<span class="dot">.</span>&nbsp; Inspire<span class="dot">.</span>&nbsp; Evolve<span class="dot">.</span>
+          </p>
+
+          <p class="hero-description">
+            Continuing education built for licensed barber and cosmetology instructors in Missouri — rooted in the culture, backed by a trusted institution, and designed to keep you teaching at the highest level.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#signup" class="btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Join the Waitlist
+            </a>
+            <a href="#about" class="btn-outline">Learn More</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="certificate">
+            <div class="cert-header">
+              <div class="cert-header-left">
+                <div class="cert-school">Klassic Transformations<br/>Barber Academy</div>
+                <div class="cert-city">Kansas City, Missouri</div>
+              </div>
+              <div class="cert-seal-sm">KTBA</div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-label">Certificate of Completion</div>
+              <div class="cert-title-text">Instructor Continuing Education</div>
+              <div class="cert-holder">
+                <div class="cert-label">Awarded To</div>
+                <div class="cert-name">Instructor Name</div>
+              </div>
+              <div class="cert-meta">
+                <div class="cert-meta-item">
+                  <div class="cert-label">CE Hours</div>
+                  <span class="hours">8</span>
+                </div>
+                <div class="cert-meta-item">
+                  <div class="cert-label">Valid Thru</div>
+                  <span>Dec 2026</span>
+                </div>
+                <div class="cert-meta-item">
+                  <div class="cert-label">State</div>
+                  <span>Missouri</span>
+                </div>
+              </div>
+              <div class="cert-label" style="margin-bottom:.35rem;">Board-Approved</div>
+              <div style="font-size:.72rem;color:#6B7280;line-height:1.5;">Missouri State Board of<br/>Cosmetology & Barber Examiners</div>
+            </div>
+            <div class="cert-footer-bar"></div>
+          </div>
+
+          <div class="live-badge">
+            <div class="live-dot"></div>
+            <span><strong>Board-approved</strong> courses now enrolling</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ─────────────────────────────────────────────────────── -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-text">
+          <span class="eyebrow">The Platform</span>
+          <h2 class="section-title">CE built for instructors who know the craft.</h2>
+          <p class="section-sub">
+            Klassic Transformations Barber Academy's continuing education program is purpose-built for licensed barber and cosmetology instructors in Missouri. We combine state-required curriculum with the real-world expertise of working professionals — no fluff, no filler.
+          </p>
+          <div class="platform-features" style="margin-top:2rem;">
+            <div class="pf-item fade-up">
+              <div class="pf-num">I</div>
+              <div>
+                <h4>Learn On Your Schedule</h4>
+                <p>100% online. Complete your required hours between clients, after hours, or on your day off — entirely at your own pace.</p>
+              </div>
+            </div>
+            <div class="pf-item fade-up">
+              <div class="pf-num">II</div>
+              <div>
+                <h4>Missouri Board-Approved Content</h4>
+                <p>Every course is designed to meet Missouri State Board of Cosmetology and Barber Examiners requirements for instructor license renewal.</p>
+              </div>
+            </div>
+            <div class="pf-item fade-up">
+              <div class="pf-num">III</div>
+              <div>
+                <h4>Built by Educators, for Educators</h4>
+                <p>Curriculum developed by licensed professionals who understand both the craft and the classroom — relevant, respected, and real.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <div class="stat-row">
+            <div class="stat-card fade-up">
+              <div class="num">8</div>
+              <p>CE hours required every two years for Missouri instructor license renewal</p>
+            </div>
+            <div class="stat-card fade-up">
+              <div class="num crimson">100%</div>
+              <p>Online — complete at your pace, on your schedule</p>
+            </div>
+          </div>
+          <div class="stat-card fade-up">
+            <div class="num">MO</div>
+            <p>State-specific curriculum built around Missouri licensing law — so you're always compliant come renewal time.</p>
+          </div>
+          <div class="stat-card fade-up" style="border-left-color: var(--crimson);">
+            <div class="num" style="font-size:1.6rem; color:var(--navy);">Kansas City<br/><span style="color:var(--crimson);">Roots</span></div>
+            <p>Built in KC, MO — by an institution with decades of presence in the local barbering community.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Benefits ─────────────────────────────────────────────────── -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <div class="benefits-header">
+        <span class="eyebrow">Why KTBA</span>
+        <h2 class="section-title">Everything you need to renew with confidence.</h2>
+      </div>
+      <div class="benefits-grid">
+
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Board-Approved & Compliant</h3>
+          <p>Every course meets Missouri State Board requirements for barber and cosmetology instructor license renewal — no guesswork on renewal day.</p>
+        </div>
+
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Learn At Your Own Pace</h3>
+          <p>No live sessions, no fixed schedules. Start and stop whenever you need — your progress is saved so you pick up right where you left off.</p>
+        </div>
+
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+          </div>
+          <h3>Instant Digital Certificates</h3>
+          <p>Complete a course, receive your certificate immediately. Download, print, and submit to the board — no waiting for documents in the mail.</p>
+        </div>
+
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </div>
+          <h3>Industry-Relevant Content</h3>
+          <p>Courses cover pedagogy, client safety, business fundamentals, and the evolving art of barbering and cosmetology instruction — not just checkboxes.</p>
+        </div>
+
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Rooted in the Culture</h3>
+          <p>Created for Black barbers and cosmetologists. The content honors the tradition, language, and lived experience of those who built this industry.</p>
+        </div>
+
+        <div class="benefit-card fade-up">
+          <div class="benefit-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h3>Trusted Institutional Backing</h3>
+          <p>Every hour you earn carries the weight of a licensed, established barber school. Your certificate means something because the name behind it does.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Accreditation ─────────────────────────────────────────────── -->
+  <section class="accreditation" id="accreditation">
+    <div class="container">
+      <div class="accred-inner">
+
+        <div>
+          <span class="eyebrow">Our Foundation</span>
+          <h2 class="section-title">A licensed school with a proven record.</h2>
+          <p class="section-sub">
+            This continuing education program is an extension of <strong style="color:var(--navy)">Klassic Transformations Barber Academy</strong> — a fully licensed barber school based in Kansas City, Missouri, with deep roots in the community it serves.
+          </p>
+          <p class="section-sub" style="margin-top:.75rem;">
+            Every CE hour you earn through this platform is backed by that institutional record and recognized for Missouri instructor license renewal.
+          </p>
+          <div class="trust-list">
+            <div class="trust-item fade-up">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Licensed barber school under Missouri state law
+            </div>
+            <div class="trust-item fade-up">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Established presence in Kansas City's barbering community
+            </div>
+            <div class="trust-item fade-up">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Courses developed by working instructors and educators
+            </div>
+            <div class="trust-item fade-up">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              CE certificates recognized for Missouri board renewal
+            </div>
+          </div>
+        </div>
+
+        <div class="accred-right">
+          <div class="seal-block">
+            <div class="seal-circle">
+              <div class="seal-abbr">KTBA</div>
+              <div class="seal-text">Klassic<br/>Transformations<br/>Barber Academy</div>
+            </div>
+            <div class="seal-text-block">
+              <div class="seal-name">Klassic Transformations<br/>Barber Academy</div>
+              <p>Kansas City, Missouri<br/>Licensed Barber School<br/>Missouri State Board Approved</p>
+            </div>
+          </div>
+
+          <blockquote class="accred-quote">
+            "The barbershop is more than a place — it's a classroom, a community, a culture. We built this program so our instructors can keep that legacy alive."
+            <cite>— Klassic Transformations Barber Academy &nbsp;·&nbsp; Kansas City, MO</cite>
+          </blockquote>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Signup ────────────────────────────────────────────────────── -->
+  <section class="signup" id="signup">
+    <div class="container">
+      <div class="signup-inner">
+
+        <div>
+          <span class="eyebrow">Early Access</span>
+          <h2 class="section-title">Be among the first to enroll.</h2>
+          <p class="signup-sub">
+            Our CE program is coming soon. Add your name to the list and we'll reach out with enrollment details, founding pricing, and a first look at our course catalog — before we open to the public.
+          </p>
+          <p class="signup-sub" style="margin-top:1rem; font-style:italic; opacity:.7;">
+            "Create. Inspire. Evolve." — this is more than a tagline. It's how we approach education.
+          </p>
+        </div>
+
+        <div class="signup-form-box">
+          <form id="signup-form" onsubmit="handleSignup(event)">
+            <label class="form-label" for="email-input">Your Email Address</label>
+            <input
+              id="email-input"
+              type="email"
+              class="form-input"
+              placeholder="yourname@example.com"
+              required
+              aria-label="Email address"
+            />
+            <button type="submit" class="form-submit">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Notify Me When We Launch
+            </button>
+          </form>
+          <div class="success-msg" id="success-msg">
+            You're on the list. We'll be in touch.<br/>
+            <span style="font-size:.85rem;opacity:.8;">Create. Inspire. Evolve.</span>
+          </div>
+          <p class="form-note">No spam. Unsubscribe anytime. Kansas City built, Missouri focused.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">Klassic Transformations Barber Academy</div>
+        <div class="footer-tagline">Create. Inspire. Evolve.</div>
+      </div>
+      <div class="footer-copy">
+        Kansas City, Missouri<br/>
+        © 2025 Klassic Transformations Barber Academy. All rights reserved.
+      </div>
+      <div class="footer-right">
+        Board-approved continuing education for licensed barber & cosmetology instructors in Missouri.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Scroll-reveal ────────────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ── Email signup ─────────────────────────────────────────────────
+    function handleSignup(e) {
+      e.preventDefault();
+      const form = document.getElementById('signup-form');
+      const msg  = document.getElementById('success-msg');
+      form.style.display = 'none';
+      msg.style.display  = 'block';
+    }
+
+    // ── Smooth scroll ────────────────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
